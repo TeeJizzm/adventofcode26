@@ -30,7 +30,7 @@ func main() {
 
 	// ------------ File -------------
 
-	//*/ - File switch
+	/*/ - File switch
 	file, err := os.ReadFile("day01/inc/ex.txt")
 	/*/ //
 	file, err := os.ReadFile("day01/inc/in.txt")
