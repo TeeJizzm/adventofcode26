@@ -1,0 +1,8 @@
+.venv/
+
+.*.so
+*.dylib
+
+.env
+*.test
+*.out
