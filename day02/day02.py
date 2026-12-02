@@ -12,18 +12,50 @@ import os
 
 import tools.texttolists as tl
 
+from collections import Counter
+
 ############################
 # Variables
 
-
-
+waypoints = {
+    "r" : 1,
+    "o" : 2,
+    "y" : 3,
+    "g" : 4,
+    "b" : 5,
+    "v" : 6
+}
 ############################
 # Functions
 
+def calc_moves(moves):
+
+    pos = waypoints["r"]
+    total = 0
+
+    for point in moves:
+        move = waypoints[point] - pos
+        pos += move
+        if move < 1:
+            move += 6
+        
+        total += move
+
+    return total
+
+
 def day02(text):
-    print("Day 02 - *NAME*")
+    print("Day 02 - Fulminating Farmland")
+
+    part1 = calc_moves(text)
+
+    counts = Counter(text)
+    order = ""
+
+    for p in "rvbgyo":
+        order += counts[p] * p
     
-    part1, part2 = text, ''
+    part2 = calc_moves(order)
     
     
     
@@ -38,7 +70,7 @@ if __name__ == "__main__":
     # Change file
     #######
     file = "ex.txt"
-    #file = "in.txt"
+    file = "in.txt"
     #######
     
     # Get absolute filepath of file
