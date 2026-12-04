@@ -12,6 +12,8 @@ import os
 
 import tools.texttolists as tl
 
+import itertools as it
+
 ############################
 # Variables
 
@@ -20,10 +22,47 @@ import tools.texttolists as tl
 ############################
 # Functions
 
+def numGroups(line):
+    n = len(line) # worst case
+    print()
+
+
+    for g in range(1, n):
+        valid = True
+        for i in range(g):
+            group = [x for x in set(line[i::g]) if not x == "?"]
+            print(group, len(group))
+            if len(group) > 1:
+                valid = False
+                break
+        if valid:
+            print(g)
+            return g
+
+        
+
+    # special case, all unique, groups = n
+    return n
+
+
 def day04(text):
-    print("Day 04 - *NAME*")
+    print("Day 04 - Perilous Pier")
     
-    part1, part2 = text, ''
+    lines = tl.toLines(text)
+
+    part1 = 0
+    biglist = []
+
+    for line in lines:
+        biglist.extend(line)
+        print()
+        print(line)
+
+        part1 += numGroups(line)
+
+    
+
+    part2 = numGroups(biglist)
     
     
     
@@ -38,7 +77,7 @@ if __name__ == "__main__":
     # Change file
     #######
     file = "ex.txt"
-    #file = "in.txt"
+    file = "in.txt"
     #######
     
     # Get absolute filepath of file
