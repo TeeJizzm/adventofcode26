@@ -23,8 +23,8 @@ def findLocs(grid, target):
     locations = []
 
     for r, row in enumerate(grid):
-        for c, v in enumerate(row):
-            if v == target:
+        for c, val in enumerate(row):
+            if val == target:
                 locations.append((r,c))
                 #print(target, end="")
             else:
