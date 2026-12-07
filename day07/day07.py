@@ -12,18 +12,80 @@ import os
 
 import tools.texttolists as tl
 
+# Annoyingly needed to fix rounding
+from fractions import Fraction as frac 
+
 ############################
 # Variables
 
+locations = {}
 
+worddict = {}
 
 ############################
 # Functions
 
-def day07(text):
-    print("Day 07 - *NAME*")
+def findXY(loc):
+
+    global worrddict
+
+    if loc in locations.keys(): # memory
+        return locations[loc]
     
-    part1, part2 = text, ''
+    elif worddict[loc][0] == "at":
+
+        x, y = worddict[loc][-1].split(",")
+        
+        locations.update({loc: (int(x), int(y))})
+
+        return int(x), int(y)
+
+    elif worddict[loc][0] == "between":
+
+        x1, y1 = findXY(worddict[loc][-3])
+        x2, y2 = findXY(worddict[loc][-1])
+
+        locations.update({loc: (frac(x1), frac(y1))})
+        locations.update({loc: (frac(x2), frac(y2))})
+        
+        return frac((x1 + x2)/2), frac((y1 + y2)/2)
+
+    else: # dx,dy from LOC
+
+        dx, dy = worddict[loc][0].split(",")
+        x2, y2 = findXY(worddict[loc][-1])
+        
+        x = frac(x2) + frac(dx)
+        y = frac(y2) + frac(dy)
+
+        locations.update({loc: (x, y)})
+
+        return x, y
+
+    return -1, -1
+    
+
+
+
+
+
+def day07(text):
+    print("Day 07 - Lava Flows")
+    
+    global worddict
+    worddict = {line[0]: line[2:] for line in tl.toTupleList(text, item=" ")}
+
+
+    # fill known locations
+    for line in worddict:
+        if line[0] == "at":
+            x, y = line[-1].split(",")
+            locations.update({line[0]: (int(x), int(y))})
+
+
+    part1 = findXY('SHOVEL')
+
+    part2 = ""
     
     
     
@@ -38,7 +100,7 @@ if __name__ == "__main__":
     # Change file
     #######
     file = "ex.txt"
-    #file = "in.txt"
+    file = "in.txt"
     #######
     
     # Get absolute filepath of file

@@ -8,10 +8,10 @@ def toGrid(text):
     return [list(line) for line in toLines(text, "\n")]
 
 
-def to2dArray(text, group="\n", sep=","):
+def to2dArray(text, group="\n", item=","):
 
     # Split text into groups, split groups into items
-    lists = [line.split(str(sep)) for line in toLines(text, group)]
+    lists = [line.split(str(item)) for line in toLines(text, group)]
         
     # return list of lists
     return lists
